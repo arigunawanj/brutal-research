@@ -1,4 +1,24 @@
-# Brutal Research
+# Brutal Research — legacy repository
+
+> **Moved:** Brutal Research v2.0 is now maintained in [arigunawanj/brutal-skills](https://github.com/arigunawanj/brutal-skills/tree/main/skills/brutal-research), alongside Brutal Product Audit, Brutal Security Audit and Brutal QA Audit.
+
+Install the current collection:
+
+```sh
+npx skills add arigunawanj/brutal-skills
+```
+
+Or clone the new repository and install only Brutal Research:
+
+```sh
+git clone https://github.com/arigunawanj/brutal-skills.git
+cd brutal-skills
+sh install.sh --skill brutal-research
+```
+
+The original `install.sh` URL continues to work and delegates to the consolidated repository for Brutal Research only (supports `--project`). Existing plugin metadata and the old standalone skill remain historical compatibility artifacts; use the new repository to get v2.0 with its references. The old repository is not deleted and its history is preserved.
+
+## Original documentation (v1, historical)
 
 Adversarial deep research for product, business, and technical ideas — in Indonesian Gen Z voice. No yes-man, no ngarang: bantah ide pakai bukti terkini, bandingkan alternatif nyata, lalu putuskan BUILD / VALIDATE FIRST / PIVOT / INTEGRATE / KILL.
 
