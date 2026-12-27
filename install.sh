@@ -1,31 +1,13 @@
 #!/usr/bin/env sh
-# Installs the skill into every agent's skills directory.
-#   ./install.sh            -> global (~/.claude, ~/.agents, ~/.gemini, Antigravity)
-#   ./install.sh --project  -> current project (.claude, .agents, .gemini, .agent)
-# Also works piped: curl -fsSL <raw install.sh URL> | sh [-s -- --project]
+# Compatibility installer: Brutal Research is now maintained in brutal-skills.
 set -eu
-NAME=brutal-research
-REPO=arigunawanj/brutal-research
-
-SRC="$(cd "$(dirname "$0")" 2>/dev/null && pwd)/skills/$NAME"
-if [ ! -f "$SRC/SKILL.md" ]; then
-  TMP=$(mktemp -d)
-  trap 'rm -rf "${TMP:?}"' EXIT
-  curl -fsSL "https://github.com/$REPO/archive/refs/heads/main.tar.gz" | tar -xz -C "$TMP"
-  SRC="$TMP/$NAME-main/skills/$NAME"
-fi
-
-if [ "${1:-}" = "--project" ]; then
-  # Claude Code, Codex / generic, Gemini CLI, Antigravity (workspace)
-  TARGETS=".claude/skills .agents/skills .gemini/skills .agent/skills"
-else
-  # Claude Code, Codex / generic, Gemini CLI, Antigravity (global)
-  TARGETS="$HOME/.claude/skills $HOME/.agents/skills $HOME/.gemini/skills $HOME/.gemini/antigravity/skills"
-fi
-
-for T in $TARGETS; do
-  mkdir -p "$T"
-  rm -rf "${T:?}/${NAME:?}"
-  cp -R "$SRC" "$T/$NAME"
-  echo "installed -> $T/$NAME"
-done
+case "$#" in
+  0) ;;
+  1) case "$1" in --project) ;; -h|--help) echo "Usage: sh install.sh [--project] (installs latest Brutal Research from brutal-skills)"; exit 0 ;; *) echo "Unknown argument: $1" >&2; exit 2 ;; esac ;;
+  *) echo "Usage: sh install.sh [--project]" >&2; exit 2 ;;
+esac
+TMP=$(mktemp -d)
+trap 'rm -rf -- "$TMP"' 0
+curl -fsSL 'https://github.com/arigunawanj/brutal-skills/archive/refs/heads/main.tar.gz' -o "$TMP/archive.tgz"
+tar -xzf "$TMP/archive.tgz" -C "$TMP"
+sh "$TMP/brutal-skills-main/install.sh" --skill brutal-research "$@"
